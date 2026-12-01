@@ -44,50 +44,50 @@ Running the dump_all.sh script will dump all the data in the number of threads s
   
 The env_oe.sh script is then changed to reflect connecting to the TARGET tenant. In this case the target was Tenant1.  
   
-Running the load_all.sh script will load all the data in the number of threads specified in the env_oe.sh script.
-[18:32:07] load of 5 storage areas, 4 in parallel
-[18:32:07] load of area Cust_Data started (log: /usr/wrk/dumps/sports3000_logs/load_cust_data_20261129_183207.log)
-[18:32:07] load of area Employee started (log: /usr/wrk/dumps/sports3000_logs/load_employee_20261129_183207.log)
-[18:32:07] load of area Inventory started (log: /usr/wrk/dumps/sports3000_logs/load_inventory_20261129_183207.log)
-[18:32:07] load of area Misc started (log: /usr/wrk/dumps/sports3000_logs/load_misc_20261129_183207.log)
-[18:32:09] load of area Employee completed OK
-[18:32:09] load of area Order started (log: /usr/wrk/dumps/sports3000_logs/load_order_20261129_183209.log)
-[18:32:09] load of area Misc completed OK
-[18:32:09] load of area Cust_Data completed OK
-[18:32:09] load of area Inventory completed OK
-[18:32:10] load of area Order completed OK
-[18:32:10] All area loads completed OK
+Running the load_all.sh script will load all the data in the number of threads specified in the env_oe.sh script.  
+[18:32:07] load of 5 storage areas, 4 in parallel  
+[18:32:07] load of area Cust_Data started (log: /usr/wrk/dumps/sports3000_logs/load_cust_data_20261129_183207.log)  
+[18:32:07] load of area Employee started (log: /usr/wrk/dumps/sports3000_logs/load_employee_20261129_183207.log)  
+[18:32:07] load of area Inventory started (log: /usr/wrk/dumps/sports3000_logs/load_inventory_20261129_183207.log)  
+[18:32:07] load of area Misc started (log: /usr/wrk/dumps/sports3000_logs/load_misc_20261129_183207.log)  
+[18:32:09] load of area Employee completed OK  
+[18:32:09] load of area Order started (log: /usr/wrk/dumps/sports3000_logs/load_order_20261129_183209.log)  
+[18:32:09] load of area Misc completed OK  
+[18:32:09] load of area Cust_Data completed OK  
+[18:32:09] load of area Inventory completed OK  
+[18:32:10] load of area Order completed OK  
+[18:32:10] All area loads completed OK  
 
-At this point all the tables were loaded into the target tenant, so a simple table count is done to verify records.
-
-Database             Table                                            Records 
-sports3000           Benefits                                              21 
-sports3000           BillTo                                                 2 
-sports3000           Bin                                                  770 
-sports3000           Customer                                           1,117 
-sports3000           Department                                             7 
-sports3000           Employee                                              55 
-sports3000           Family                                                72 
-sports3000           Feedback                                              24 
-sports3000           InventoryTrans                                       600 
-sports3000           Invoice                                              147 
-sports3000           Item                                                  55 
-sports3000           LocalDefault                                          10 
-sports3000           Order                                              3,953 
-sports3000           OrderLine                                         13,970 
-sports3000           POLine                                             5,337 
-sports3000           PurchaseOrder                                      2,129 
-sports3000           RefCall                                               13 
-sports3000           Salesrep                                               9
-sports3000           ShipTo                                                 3 
-sports3000           State                                                 51 
-sports3000           Supplier                                              10 
-sports3000           SupplierItemXref                                      56 
-sports3000           TimeSheet                                             25 
-sports3000           Vacation                                              12 
-sports3000           Warehouse                                             14 
-
-Tables counted: 25      Total records: 28,462         
+At this point all the tables were loaded into the target tenant, so a simple table count is done to verify records.  
+  
+Database             Table                                            Records   
+sports3000           Benefits                                              21   
+sports3000           BillTo                                                 2   
+sports3000           Bin                                                  770   
+sports3000           Customer                                           1,117   
+sports3000           Department                                             7   
+sports3000           Employee                                              55   
+sports3000           Family                                                72   
+sports3000           Feedback                                              24   
+sports3000           InventoryTrans                                       600   
+sports3000           Invoice                                              147   
+sports3000           Item                                                  55   
+sports3000           LocalDefault                                          10   
+sports3000           Order                                              3,953   
+sports3000           OrderLine                                         13,970   
+sports3000           POLine                                             5,337   
+sports3000           PurchaseOrder                                      2,129   
+sports3000           RefCall                                               13   
+sports3000           Salesrep                                               9  
+sports3000           ShipTo                                                 3   
+sports3000           State                                                 51   
+sports3000           Supplier                                              10   
+sports3000           SupplierItemXref                                      56   
+sports3000           TimeSheet                                             25   
+sports3000           Vacation                                              12   
+sports3000           Warehouse                                             14   
+  
+Tables counted: 25      Total records: 28,462           
 
 From this we can conclude that the ASCII dump from the SportsOriginal tenant and load into the Tenat1 tenant was successful, as the record counts from the source tenant are the same as the target tenant.
 
