@@ -3,47 +3,47 @@ Scripts to do a Multi-Tenant dump and load for a specific tenant threaded by sto
 
 # ASCII Dump and Load Test
 
-The env_oe.sh script is then changed to reflect connecting to the SOURCE tenant. In this case the source tenant was SportsOriginal.
+The env_oe.sh script is then changed to reflect connecting to the SOURCE tenant. In this case the source tenant was SportsOriginal.  
+  
+Running the generate.sh script will create a series of dump and load scripts by storage area for the specified tenant.  
+  
+Area 7 "Employee" - 6 table(s) -> dump_employee.sh / load_employee.sh  
+Area 8 "Inventory" - 8 table(s) -> dump_inventory.sh / load_inventory.sh  
+Area 9 "Cust_Data" - 1 table(s) -> dump_cust_data.sh / load_cust_data.sh  
+Area 11 "Order" - 4 table(s) -> dump_order.sh / load_order.sh  
+Area 12 "Misc" - 6 table(s) -> dump_misc.sh / load_misc.sh  
+Generated scripts for 5 storage area(s).  
+  
+Generated scripts:  
+/home/progress/ascii/dump_all.sh  
+/home/progress/ascii/dump_cust_data.sh 
+/home/progress/ascii/dump_employee.sh  
+/home/progress/ascii/dump_inventory.sh  
+/home/progress/ascii/dump_misc.sh  
+/home/progress/ascii/dump_order.sh  
+/home/progress/ascii/load_all.sh  
+/home/progress/ascii/load_cust_data.sh  
+/home/progress/ascii/load_employee.sh  
+/home/progress/ascii/load_inventory.sh  
+/home/progress/ascii/load_misc.sh  
+/home/progress/ascii/load_order.sh  
 
-Running the generate.sh script will create a series of dump and load scripts by storage area for the specified tenant.
-
-Area 7 "Employee" - 6 table(s) -> dump_employee.sh / load_employee.sh
-Area 8 "Inventory" - 8 table(s) -> dump_inventory.sh / load_inventory.sh
-Area 9 "Cust_Data" - 1 table(s) -> dump_cust_data.sh / load_cust_data.sh
-Area 11 "Order" - 4 table(s) -> dump_order.sh / load_order.sh
-Area 12 "Misc" - 6 table(s) -> dump_misc.sh / load_misc.sh
-Generated scripts for 5 storage area(s).
-
-Generated scripts:
-/home/progress/ascii/dump_all.sh
-/home/progress/ascii/dump_cust_data.sh
-/home/progress/ascii/dump_employee.sh
-/home/progress/ascii/dump_inventory.sh
-/home/progress/ascii/dump_misc.sh
-/home/progress/ascii/dump_order.sh
-/home/progress/ascii/load_all.sh
-/home/progress/ascii/load_cust_data.sh
-/home/progress/ascii/load_employee.sh
-/home/progress/ascii/load_inventory.sh
-/home/progress/ascii/load_misc.sh
-/home/progress/ascii/load_order.sh
-
-Running the dump_all.sh script will dump all the data in the number of threads specified in the env_oe.sh script.
-[18:18:30] dump of 5 storage areas, 4 in parallel
-[18:18:30] dump of area Cust_Data started (log: /usr/wrk/dumps/sports3000_logs/dump_cust_data_20261129_181830.log)
-[18:18:30] dump of area Inventory started (log: /usr/wrk/dumps/sports3000_logs/dump_inventory_20261129_181830.log)
-[18:18:30] dump of area Employee started (log: /usr/wrk/dumps/sports3000_logs/dump_employee_20261129_181830.log)
-[18:18:30] dump of area Misc started (log: /usr/wrk/dumps/sports3000_logs/dump_misc_20261129_181830.log)
-[18:18:32] dump of area Cust_Data completed OK
-[18:18:32] dump of area Order started (log: /usr/wrk/dumps/sports3000_logs/dump_order_20261129_181832.log)
-[18:18:33] dump of area Order completed OK
-[18:18:33] dump of area Misc completed OK
-[18:18:33] dump of area Employee completed OK
-[18:18:33] dump of area Inventory completed OK
-[18:18:33] All area dumps completed OK
-
-The env_oe.sh script is then changed to reflect connecting to the TARGET tenant. In this case the target was Tenant1.
-
+Running the dump_all.sh script will dump all the data in the number of threads specified in the env_oe.sh script.  
+[18:18:30] dump of 5 storage areas, 4 in parallel  
+[18:18:30] dump of area Cust_Data started (log: /usr/wrk/dumps/sports3000_logs/dump_cust_data_20261129_181830.log)  
+[18:18:30] dump of area Inventory started (log: /usr/wrk/dumps/sports3000_logs/dump_inventory_20261129_181830.log)  
+[18:18:30] dump of area Employee started (log: /usr/wrk/dumps/sports3000_logs/dump_employee_20261129_181830.log)  
+[18:18:30] dump of area Misc started (log: /usr/wrk/dumps/sports3000_logs/dump_misc_20261129_181830.log)  
+[18:18:32] dump of area Cust_Data completed OK  
+[18:18:32] dump of area Order started (log: /usr/wrk/dumps/sports3000_logs/dump_order_20261129_181832.log)  
+[18:18:33] dump of area Order completed OK  
+[18:18:33] dump of area Misc completed OK  
+[18:18:33] dump of area Employee completed OK  
+[18:18:33] dump of area Inventory completed OK  
+[18:18:33] All area dumps completed OK  
+  
+The env_oe.sh script is then changed to reflect connecting to the TARGET tenant. In this case the target was Tenant1.  
+  
 Running the load_all.sh script will load all the data in the number of threads specified in the env_oe.sh script.
 [18:32:07] load of 5 storage areas, 4 in parallel
 [18:32:07] load of area Cust_Data started (log: /usr/wrk/dumps/sports3000_logs/load_cust_data_20261129_183207.log)
